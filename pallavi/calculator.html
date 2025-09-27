@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simple Calculator – Quick Demo</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f5f6fb;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+    .calculator{background:#fff;padding:22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.08);text-align:center;width:320px;max-width:90%}
+    .calculator input[type="number"]{width:120px;padding:8px;margin:6px;border-radius:6px;border:1px solid #ddd}
+    .calculator select, .calculator button{padding:8px 10px;margin:6px;border-radius:6px;border:none;cursor:pointer}
+    button{background:#7b2ff7;color:#fff;font-weight:600}
+    .result{margin-top:12px;font-weight:700;color:#333}
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Simple Calculator</h2>
+    <input id="num1" type="number" placeholder="Number 1">
+    <input id="num2" type="number" placeholder="Number 2">
+    <br>
+    <select id="operation">
+      <option value="add">Add (+)</option>
+      <option value="sub">Subtract (-)</option>
+      <option value="mul">Multiply (×)</option>
+      <option value="div">Divide (÷)</option>
+    </select>
+    <br>
+    <button id="calcBtn">Calculate</button>
+    <div class="result" id="result">Result: —</div>
+    <p style="margin-top:8px"><a href="index.html">← Back to portfolio</a></p>
+  </div>
+
+  <script>
+    document.getElementById('calcBtn').addEventListener('click', function () {
+      const n1 = parseFloat(document.getElementById('num1').value);
+      const n2 = parseFloat(document.getElementById('num2').value);
+      const op = document.getElementById('operation').value;
+      const out = document.getElementById('result');
+
+      if (isNaN(n1) || isNaN(n2)) {
+        out.textContent = 'Result: Please enter valid numbers';
+        return;
+      }
+
+      let res;
+      switch (op) {
+        case 'add': res = n1 + n2; break;
+        case 'sub': res = n1 - n2; break;
+        case 'mul': res = n1 * n2; break;
+        case 'div': res = (n2 === 0) ? 'Cannot divide by 0' : (n1 / n2); break;
+        default: res = 'Error';
+      }
+      out.textContent = 'Result: ' + res;
+    });
+  </script>
+</body>
+</html>

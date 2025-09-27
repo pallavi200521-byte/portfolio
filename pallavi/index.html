@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pallavi S – Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="intro" id="home">
+        <h1>Pallavi S</h1>
+        <p class="lead">Full-Stack Developer</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="about-section">
+    <div class="wrap about-inner">
+      <div class="profile-pic">
+        <img src="photo.jpg" alt="My image">
+      </div>
+      <div class="bio">
+        <h2>About Me</h2>
+        <p>
+          I am a passionate developer currently doing an 
+          internship on full-stack development. I am excited 
+          about building interactive websites and learning new 
+          technologies to create seamless user experiences. 
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="projects-section">
+    <div class="wrap">
+      <h2>Projects</h2>
+
+      <div class="projects-grid">
+        <div class="card">
+          <h3>Portfolio Website</h3>
+          <p>This site — built with HTML, CSS and a bit of JS. Responsive and simple.</p>
+          <a href="#home">View</a>
+        </div>
+
+        <div class="card">
+          <h3>Simple Calculator</h3>
+          <p>A basic calculator built with HTML, CSS and JavaScript.</p>
+          <a href="calculator.html" target="_blank">Open Project</a>
+        </div>
+
+        <div class="card coming-soon">
+          <h3>More Coming Soon</h3>
+          <p>New projects will be added as I build them — stay tuned!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+<section id="contact">
+  <div class="wrap contact-section">
+    <h2>Contact Me</h2>
+    <p>Have a question? Fill the form below 👇</p>
+
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <p id="formMsg" class="msg"></p>
+    </form>
+  </div>
+</section>
+
+<!-- JavaScript for form -->
+<script>
+  const form = document.getElementById('contactForm');
+  const msg = document.getElementById('formMsg');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if(name === '' || email === '' || message === ''){
+      msg.textContent = 'Please fill out all fields.';
+      msg.style.color = 'red';
+    } else {
+      msg.textContent = 'Thanks, ' + name + '! Your message has been sent.';
+      msg.style.color = 'green';
+      form.reset();
+    }
+  });
+</script>
+</body>
+</html>
